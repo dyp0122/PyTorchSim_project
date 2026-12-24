@@ -91,6 +91,8 @@ class Core {
 
   std::vector<std::shared_ptr<Tile>> _tiles;
   std::queue<std::shared_ptr<Tile>> _finished_tiles;
+  size_t _curr_tile_cnt = 0;
+  size_t _max_tile_cnt = 0;
 
   std::queue<std::shared_ptr<Instruction>> _vu_compute_pipeline;
   std::vector<std::queue<std::shared_ptr<Instruction>>> _sa_compute_pipeline;
