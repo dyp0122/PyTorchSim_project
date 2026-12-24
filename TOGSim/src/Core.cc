@@ -427,6 +427,10 @@ void Core::push_memory_response(mem_fetch* response) {
     }
   }
   _stat_mem_response++;
+  if(response->get_type()==mf_type::READ_REPLY)
+    _dram_read_bytes += response->get_data_size();
+  else
+    _dram_write_bytes += response->get_data_size();
   delete response;
 }
 
@@ -438,6 +442,7 @@ void Core::print_stats() {
   std::vector<float> sa_utilization;
   update_stats();
   spdlog::info("Core [{}] : peak tile count: {}", _id, _max_tile_cnt);
+  spdlog::info("Core [{}] : DRAM read bytes: {}, write bytes: {}", _id, _dram_read_bytes, _dram_write_bytes);
   spdlog::info("===== Instructions count =====");
   for (int i = 0; i < static_cast<size_t>(Opcode::COUNT); i++) {
     auto opcode  = static_cast<Opcode>(i);
