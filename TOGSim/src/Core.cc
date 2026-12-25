@@ -198,6 +198,9 @@ void Core::cycle() {
   compute_cycle();
   dma_cycle();
 
+  if(!_dma_waiting_queue.empty() || !_dma.empty())
+    _dram_busy_cycle++;
+
   /* Increase core cycle counter */
   _core_cycle++;
 
@@ -443,6 +446,7 @@ void Core::print_stats() {
   update_stats();
   spdlog::info("Core [{}] : peak tile count: {}", _id, _max_tile_cnt);
   spdlog::info("Core [{}] : DRAM read bytes: {}, write bytes: {}", _id, _dram_read_bytes, _dram_write_bytes);
+  spdlog::info("Core [{}] : DRAM busy cycles: {}", _id, _dram_busy_cycle);
   spdlog::info("===== Instructions count =====");
   for (int i = 0; i < static_cast<size_t>(Opcode::COUNT); i++) {
     auto opcode  = static_cast<Opcode>(i);

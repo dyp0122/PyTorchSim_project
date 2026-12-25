@@ -84,6 +84,7 @@ class Core {
   cycle_type _stat_vu_compute_cycle = 0;
   std::vector<cycle_type> _stat_sa_compute_cycle;
   cycle_type _stat_dma_cycle = 0;
+  cycle_type _dram_busy_cycle = 0;
   cycle_type _stat_dma_idle_cycle = 0;
   cycle_type _stat_vu_compute_idle_cycle = 0;
   std::vector<cycle_type> _stat_sa_compute_idle_cycle;
