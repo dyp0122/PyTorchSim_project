@@ -94,6 +94,8 @@ class Core {
   std::queue<std::shared_ptr<Tile>> _finished_tiles;
   size_t _curr_tile_cnt = 0;
   size_t _max_tile_cnt = 0;
+  size_t _curr_spad_bytes = 0;
+  size_t _max_spad_bytes = 0;
   size_t _dram_read_bytes = 0;
   size_t _dram_write_bytes = 0;
 

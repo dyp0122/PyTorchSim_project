@@ -28,6 +28,10 @@ class Tile : public std::enable_shared_from_this<Tile> {
   size_t get_required_sram_size() { return _required_sram_size; }
   void set_required_sram_size(size_t sram_size) { _required_sram_size=sram_size; }
   void inc_required_sram_size(size_t sram_size) { _required_sram_size+=sram_size; }
+  size_t get_required_spad_bytes() { return _spad_bytes; }
+  void inc_required_spad_bytes(size_t sram_size) { _spad_bytes+=sram_size; }
+  size_t get_required_spad_out_bytes() { return _spad_out_bytes; }
+  void inc_required_spad_out_bytes(size_t sram_size) { _spad_out_bytes+=sram_size; }
   void append_instuction(std::shared_ptr<Instruction>& inst);
   void append_child(std::shared_ptr<Tile> child);
   std::vector<std::shared_ptr<Tile>>& get_child_tile () { return _child_tiles; }
@@ -51,6 +55,8 @@ class Tile : public std::enable_shared_from_this<Tile> {
  protected:
   std::shared_ptr<TileSubGraph> _onwer_graph;
   Status _status = Status::EMPTY;
+  size_t _spad_bytes=0;  
+  size_t _spad_out_bytes=0;
   size_t _required_sram_size=0;
   size_t _ready_counter=0;
   size_t _nr_insts = 0;

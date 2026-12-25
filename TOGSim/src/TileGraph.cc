@@ -5,6 +5,7 @@ TileSubGraph::TileSubGraph() : _ready_tile_queue(), _tile_set(), _id(_next_id++)
 }
 
 void TileSubGraph::add_tile(std::shared_ptr<Tile> tile) {
+  _group_out_bytes+=tile->get_required_spad_out_bytes();
   for (auto& inst : tile->get_instructions())
     inst->subgraph_id = _id;
   if (tile->get_ready_counter() == 0) {

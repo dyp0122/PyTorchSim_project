@@ -16,6 +16,7 @@ class TileSubGraph {
   const std::shared_ptr<Tile> peek_tile();
   std::shared_ptr<Tile> get_tile();
   int get_id() { return _id; }
+  size_t take_group_out_bytes() { size_t b = _group_out_bytes; _group_out_bytes = 0; return b; }
   void set_core_id(int core_id) { _core_id = core_id; }
   int get_core_id() { return _core_id; }
   void init_cache_plan(std::shared_ptr<IntervalTree<unsigned long long,int>> plan) { _cache_plan = plan; }
@@ -31,6 +32,7 @@ class TileSubGraph {
   std::set<std::shared_ptr<Tile>> _tile_set;
   int _id;
   int _core_id = -1;
+  size_t _group_out_bytes = 0;
   static int _next_id;
   std::shared_ptr<IntervalTree<unsigned long long, int>> _cache_plan;
 };

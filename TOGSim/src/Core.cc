@@ -1,5 +1,6 @@
 #include "Core.h"
 #include "CoreTraceLog.h"
+#include "TileGraph.h"
 #include <spdlog/spdlog.h>
 #include <algorithm>
 
@@ -35,6 +36,8 @@ void Core::issue(std::shared_ptr<Tile> op) {
   }
   _tiles.push_back(std::move(op));
   _curr_tile_cnt++;
+  _curr_spad_bytes+=_tiles.back()->get_required_spad_bytes();
+  _curr_spad_bytes+=_tiles.back()->get_owner()->take_group_out_bytes();
 }
 
 std::shared_ptr<Tile> Core::pop_finished_tile() {
@@ -352,10 +355,13 @@ void Core::cycle() {
         _tiles.erase(_tiles.begin() + i); // FIXME. Inefficient data structure
         /* Let's retry */
         _curr_tile_cnt--;
+        _curr_spad_bytes-=_finished_tiles.back()->get_required_spad_bytes();
+        _curr_spad_bytes-=_finished_tiles.back()->get_required_spad_out_bytes();
         break;
       }
     }
     _max_tile_cnt = std::max(_max_tile_cnt, _curr_tile_cnt);
+    _max_spad_bytes=std::max(_max_spad_bytes, _curr_spad_bytes);
     retry = false;
   }
   if(_config.core_print_interval && _core_cycle % _config.core_print_interval == 0) {
@@ -444,7 +450,8 @@ bool Core::can_issue_compute(std::shared_ptr<Instruction>& inst) {
 void Core::print_stats() {
   std::vector<float> sa_utilization;
   update_stats();
-  spdlog::info("Core [{}] : peak tile count: {}", _id, _max_tile_cnt);
+  spdlog::info("Core [{}] : peak tile count: {}", _id, _max_tile_cnt);  
+  spdlog::info("Core [{}] : peak spad bytes: {}", _id, _max_spad_bytes);
   spdlog::info("Core [{}] : DRAM read bytes: {}, write bytes: {}", _id, _dram_read_bytes, _dram_write_bytes);
   spdlog::info("Core [{}] : DRAM busy cycles: {}", _id, _dram_busy_cycle);
   spdlog::info("===== Instructions count =====");

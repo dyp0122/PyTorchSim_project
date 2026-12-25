@@ -23,6 +23,11 @@ void Tile::append_instuction(std::shared_ptr<Instruction>& inst) {
   inst->set_owner(this);
   inst->set_owner_ready_queue(&_ready_queue);
   _instructions.push_back(inst);
+  if(inst->is_dma_read())
+    inc_required_spad_bytes((inst->get_tile_numel()*inst->get_elem_bits())/8);
+  else if(inst->is_dma_write()){
+    inc_required_spad_out_bytes((inst->get_tile_numel()*inst->get_elem_bits())/8);
+  }
 }
 
 void Tile::append_child(std::shared_ptr<Tile> child) {
