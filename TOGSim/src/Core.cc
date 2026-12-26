@@ -203,6 +203,12 @@ void Core::cycle() {
 
   if(!_dma_waiting_queue.empty() || !_dma.empty())
     _dram_busy_cycle++;
+  
+  bool compute_busy = !_vu_compute_pipeline.empty();
+  for (int i = 0; i < _num_systolic_array_per_core; i++)
+    compute_busy = compute_busy || !_sa_compute_pipeline.at(i).empty();
+  if (compute_busy)
+    _compute_busy_cycle++;
 
   /* Increase core cycle counter */
   _core_cycle++;
@@ -492,6 +498,7 @@ void Core::print_stats() {
     static_cast<float>(_stat_tot_vu_compute_cycle * 100) / _core_cycle, _stat_tot_vu_compute_cycle, _stat_tot_vu_compute_idle_cycle);
   spdlog::info("Core [{}] : NUMA local memory: {} requests, remote memory: {} requests", _id, _stat_numa_local_access, _stat_numa_remote_access);
   spdlog::info("Core [{}] : Total_cycles: {}", _id, _core_cycle);
+  spdlog::info("KERNEL_SUMMARY,{},{},{},{},{},{},{}", _id,_core_cycle, _compute_busy_cycle, _dram_busy_cycle, _dram_read_bytes, _dram_write_bytes, _max_spad_bytes);
 }
 
 void Core::print_current_stats() {

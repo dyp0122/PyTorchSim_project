@@ -98,6 +98,7 @@ class Core {
   size_t _max_spad_bytes = 0;
   size_t _dram_read_bytes = 0;
   size_t _dram_write_bytes = 0;
+  size_t _compute_busy_cycle = 0;
 
   std::queue<std::shared_ptr<Instruction>> _vu_compute_pipeline;
   std::vector<std::queue<std::shared_ptr<Instruction>>> _sa_compute_pipeline;
